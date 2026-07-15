@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Energy Monitoring</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#1E293B;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:400px;
+    background:#fff;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+
+h2{
+    text-align:center;
+    color:#0F172A;
+    margin-bottom:20px;
+}
+
+.card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#F8FAFC;
+    padding:15px;
+    margin:10px 0;
+    border-radius:10px;
+    border-left:6px solid #3B82F6;
+}
+
+.label{
+    font-weight:bold;
+}
+
+.value{
+    color:#2563EB;
+    font-weight:bold;
+}
+
+.status{
+    margin-top:20px;
+    padding:15px;
+    text-align:center;
+    border-radius:10px;
+    background:#22C55E;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    border:none;
+    border-radius:8px;
+    background:#2563EB;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1D4ED8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>⚡ Smart Energy Monitoring</h2>
+
+<div class="card">
+    <span class="label">🔌 Voltage</span>
+    <span class="value" id="voltage">230 V</span>
+</div>
+
+<div class="card">
+    <span class="label">⚡ Current</span>
+    <span class="value" id="current">2.5 A</span>
+</div>
+
+<div class="card">
+    <span class="label">💡 Power</span>
+    <span class="value" id="power">575 W</span>
+</div>
+
+<div class="card">
+    <span class="label">🔋 Energy</span>
+    <span class="value" id="energy">3.45 kWh</span>
+</div>
+
+<div class="status" id="status">
+    ✅ Normal Power Consumption
+</div>
+
+<button onclick="updateEnergy()">
+    Refresh Data
+</button>
+
+</div>
+
+<script>
+
+function updateEnergy(){
+
+    let voltage = (220 + Math.random()*20).toFixed(0);
+    let current = (1 + Math.random()*9).toFixed(2);
+    let power = (voltage * current).toFixed(0);
+    let energy = (Math.random()*10).toFixed(2);
+
+    document.getElementById("voltage").innerHTML = voltage + " V";
+    document.getElementById("current").innerHTML = current + " A";
+    document.getElementById("power").innerHTML = power + " W";
+    document.getElementById("energy").innerHTML = energy + " kWh";
+
+    let status = document.getElementById("status");
+
+    if(power < 1000){
+        status.innerHTML = "✅ Normal Power Consumption";
+        status.style.background = "#22C55E";
+    }
+    else if(power < 1800){
+        status.innerHTML = "⚠ High Power Consumption";
+        status.style.background = "#F59E0B";
+    }
+    else{
+        status.innerHTML = "🚨 Overload Detected";
+        status.style.background = "#EF4444";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
